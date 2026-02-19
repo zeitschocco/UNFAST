@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Unifast Blockchain</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-cube"></i>
+                    <span>Unifast</span>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="index.html#tokenomics">Tokenomics</a></li>
+                    <li><a href="docs.html">Docs</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="btn-connect" id="connectWallet">
+                        <i class="fas fa-wallet"></i>
+                        <span>Connect Wallet</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-item active">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#stake" class="nav-item">
+                    <i class="fas fa-coins"></i>
+                    <span>Stake</span>
+                </a>
+                <a href="#rewards" class="nav-item">
+                    <i class="fas fa-gift"></i>
+                    <span>Rewards</span>
+                </a>
+                <a href="#history" class="nav-item">
+                    <i class="fas fa-history"></i>
+                    <span>History</span>
+                </a>
+                <a href="#settings" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="docs.html" class="help-link">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Help & Docs</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Welcome Banner -->
+            <div class="welcome-banner" id="welcomeBanner">
+                <div class="welcome-content">
+                    <h1>Welcome to Unifast Dashboard</h1>
+                    <p>Manage your staking and track your rewards</p>
+                </div>
+                <div class="wallet-info">
+                    <div class="wallet-address" id="walletAddress">
+                        <i class="fas fa-wallet"></i>
+                        <span>Not Connected</span>
+                    </div>
+                    <div class="wallet-balance">
+                        <span class="label">Balance:</span>
+                        <span class="value" id="walletBalance">0.00 UNF</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overview Section -->
+            <section id="overview" class="dashboard-section">
+                <h2 class="section-title">Overview</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Total Staked</span>
+                            <i class="fas fa-coins stat-icon"></i>
+                        </div>
+                        <div class="stat-value" id="totalStaked">0.00</div>
+                        <div class="stat-sub">UNF</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Pending Rewards</span>
+                            <i class="fas fa-gift stat-icon rewards"></i>
+                        </div>
+                        <div class="stat-value rewards" id="pendingRewards">0.00</div>
+                        <div class="stat-sub">UNF</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Total Earned</span>
+                            <i class="fas fa-chart-line stat-icon earned"></i>
+                        </div>
+                        <div class="stat-value" id="totalEarned">0.00</div>
+                        <div class="stat-sub">UNF</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Current APY</span>
+                            <i class="fas fa-percent stat-icon apy"></i>
+                        </div>
+                        <div class="stat-value apy" id="currentApy">2.00</div>
+                        <div class="stat-sub">%</div>
+                    </div>
+                </div>
+
+                <!-- Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Rewards Over Time</h3>
+                        <div class="chart-filters">
+                            <button class="filter-btn active" data-period="7d">7D</button>
+                            <button class="filter-btn" data-period="30d">30D</button>
+                            <button class="filter-btn" data-period="90d">90D</button>
+                            <button class="filter-btn" data-period="1y">1Y</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="rewardsChart"></canvas>
+                        <div class="chart-placeholder" id="chartPlaceholder">
+                            <i class="fas fa-chart-area"></i>
+                            <p>Connect wallet to view rewards chart</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <a href="#stake" class="action-card">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Stake Tokens</span>
+                    </a>
+                    <a href="#rewards" class="action-card">
+                        <i class="fas fa-download"></i>
+                        <span>Claim Rewards</span>
+                    </a>
+                    <a href="#history" class="action-card">
+                        <i class="fas fa-list"></i>
+                        <span>View History</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Stake Section -->
+            <section id="stake" class="dashboard-section">
+                <h2 class="section-title">Stake Tokens</h2>
+                
+                <div class="stake-container">
+                    <div class="stake-card">
+                        <div class="stake-header">
+                            <h3>Stake UNF</h3>
+                            <div class="apy-badge">
+                                <i class="fas fa-percent"></i>
+                                <span>2% APY</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stake-form">
+                            <div class="form-group">
+                                <label>Stake Amount</label>
+                                <div class="input-group">
+                                    <input type="number" id="stakeAmount" placeholder="0.00" step="0.01" min="1">
+                                    <button class="btn-max" id="btnMax">MAX</button>
+                                </div>
+                                <div class="balance-display">
+                                    Available: <span id="availableBalance">0.00</span> UNF
+                                </div>
+                            </div>
+                            
+                            <div class="stake-info">
+                                <div class="info-row">
+                                    <span>Minimum Stake</span>
+                                    <span>1 UNF</span>
+                                </div>
+                                <div class="info-row">
+                                    <span>Minimum Duration</span>
+                                    <span>24 hours</span>
+                                </div>
+                                <div class="info-row">
+                                    <span>Estimated Monthly Reward</span>
+                                    <span id="estimatedReward">0.00 UNF</span>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-primary btn-full" id="stakeBtn">
+                                <i class="fas fa-coins"></i>
+                                Stake Tokens
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="stake-stats-card">
+                        <h3>Your Staking Stats</h3>
+                        <div class="stats-list">
+                            <div class="stat-row">
+                                <span class="label">Currently Staked</span>
+                                <span class="value" id="currentlyStaked">0.00 UNF</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="label">Stake Duration</span>
+                                <span class="value" id="stakeDuration">0 days</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="label">Accumulated Rewards</span>
+                                <span class="value" id="accumulatedRewards">0.00 UNF</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="label">Next Reward Milestone</span>
+                                <span class="value" id="nextMilestone">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rewards Section -->
+            <section id="rewards" class="dashboard-section">
+                <h2 class="section-title">Rewards</h2>
+                
+                <div class="rewards-container">
+                    <div class="rewards-card">
+                        <div class="rewards-header">
+                            <h3>Claim Rewards</h3>
+                            <div class="rewards-total">
+                                <span class="label">Available to Claim</span>
+                                <div class="amount" id="claimableRewards">0.00 UNF</div>
+                            </div>
+                        </div>
+                        
+                        <div class="rewards-breakdown">
+                            <div class="breakdown-item">
+                                <span>Staking Rewards</span>
+                                <span id="stakingRewards">0.00 UNF</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Bonus Rewards</span>
+                                <span id="bonusRewards">0.00 UNF</span>
+                            </div>
+                            <div class="breakdown-item total">
+                                <span>Total</span>
+                                <span id="totalRewards">0.00 UNF</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary btn-full" id="claimBtn">
+                            <i class="fas fa-gift"></i>
+                            Claim All Rewards
+                        </button>
+                    </div>
+                    
+                    <div class="rewards-info-card">
+                        <h3>Rewards Information</h3>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <i class="fas fa-info-circle"></i>
+                                <div>
+                                    <strong>Reward Rate</strong>
+                                    <p>2% APY, distributed continuously</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <strong>Claim Frequency</strong>
+                                    <p>Claim anytime, no minimum required</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-calculator"></i>
+                                <div>
+                                    <strong>Calculation</strong>
+                                    <p>Rewards calculated per second based on stake amount and duration</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section id="history" class="dashboard-section">
+                <h2 class="section-title">Transaction History</h2>
+                
+                <div class="history-filters">
+                    <div class="filter-group">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="stake">Stakes</button>
+                        <button class="filter-btn" data-filter="unstake">Unstakes</button>
+                        <button class="filter-btn" data-filter="claim">Claims</button>
+                    </div>
+                    <div class="search-group">
+                        <input type="text" placeholder="Search by TX hash..." class="search-input">
+                    </div>
+                </div>
+                
+                <div class="history-table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Transaction</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Rewards</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <tr class="empty-state">
+                                <td colspan="7">
+                                    <i class="fas fa-receipt"></i>
+                                    <p>No transactions yet</p>
+                                    <span>Connect wallet and start staking to see your transaction history</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="dashboard-section">
+                <h2 class="section-title">Settings</h2>
+                
+                <div class="settings-container">
+                    <div class="settings-card">
+                        <h3>Network Settings</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-label">Current Network</span>
+                                <span class="setting-value" id="currentNetwork">Not Connected</span>
+                            </div>
+                            <button class="btn btn-secondary" id="switchNetworkBtn">
+                                <i class="fas fa-exchange-alt"></i>
+                                Switch Network
+                            </button>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-label">Contract Address</span>
+                                <span class="setting-value contract" id="contractAddress">-</span>
+                            </div>
+                            <button class="btn-icon" title="Copy">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <h3>Notification Settings</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-label">Email Notifications</span>
+                                <span class="setting-desc">Receive updates about your staking</span>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-label">Reward Alerts</span>
+                                <span class="setting-desc">Get notified when rewards are available</span>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-card danger-zone">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Danger Zone</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-label">Disconnect Wallet</span>
+                                <span class="setting-desc">Disconnect your wallet from the dashboard</span>
+                            </div>
+                            <button class="btn btn-danger" id="disconnectBtn">
+                                <i class="fas fa-unlink"></i>
+                                Disconnect
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="walletToast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage">Success!</span>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Processing transaction...</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/web3.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

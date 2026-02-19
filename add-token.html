@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add UNF Token - Unifast Blockchain</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #6366f1 0%, #0ea5e9 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #6366f1 0%, #0ea5e9 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+        }
+        
+        h1 {
+            color: #1f2937;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #6b7280;
+            font-size: 14px;
+        }
+        
+        .token-card {
+            background: linear-gradient(135deg, #f9fafb 0%, #e5e7eb 100%);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .token-info {
+            display: grid;
+            grid-template-columns: 60px 1fr;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .token-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #6366f1 0%, #0ea5e9 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+        }
+        
+        .token-details h2 {
+            color: #1f2937;
+            font-size: 24px;
+            margin: 0;
+        }
+        
+        .token-details .symbol {
+            color: #6b7280;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .token-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #d1d5db;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-label {
+            color: #6b7280;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+        
+        .stat-value {
+            color: #1f2937;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .btn-add {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #6366f1 0%, #0ea5e9 100%);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+        }
+        
+        .btn-add:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-add .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .btn-manual {
+            width: 100%;
+            padding: 15px;
+            background: #f3f4f6;
+            color: #374151;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+        
+        .btn-manual:hover {
+            background: #e5e7eb;
+            border-color: #d1d5db;
+        }
+        
+        .status-box {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .status-box.show {
+            display: block;
+        }
+        
+        .status-box.success {
+            background: #d1fae5;
+            border-color: #10b981;
+        }
+        
+        .status-box.error {
+            background: #fee2e2;
+            border-color: #ef4444;
+        }
+        
+        .status-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .status-icon {
+            font-size: 20px;
+        }
+        
+        .status-text {
+            flex: 1;
+            font-size: 14px;
+            color: #1f2937;
+        }
+        
+        .contract-address {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .contract-address label {
+            display: block;
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .address-input {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .address-input input {
+            flex: 1;
+            padding: 12px;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+            color: #1f2937;
+        }
+        
+        .address-input input:focus {
+            outline: none;
+            border-color: #6366f1;
+        }
+        
+        .btn-copy {
+            padding: 12px 20px;
+            background: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-copy:hover {
+            background: #4f46e5;
+        }
+        
+        .steps {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .steps h3 {
+            color: #1f2937;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        
+        .step {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #4b5563;
+        }
+        
+        .step:last-child {
+            margin-bottom: 0;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #6366f1 0%, #0ea5e9 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+        
+        .step-text {
+            flex: 1;
+            padding-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🪙</div>
+            <h1>Add UNF Token</h1>
+            <p class="subtitle">Add Unifast Token to your MetaMask wallet</p>
+        </div>
+        
+        <div class="status-box" id="statusBox">
+            <div class="status-content">
+                <span class="status-icon" id="statusIcon">ℹ️</span>
+                <span class="status-text" id="statusText">Ready to add token</span>
+            </div>
+        </div>
+        
+        <div class="token-card">
+            <div class="token-info">
+                <div class="token-icon">💎</div>
+                <div class="token-details">
+                    <h2>Unifast Token</h2>
+                    <div class="symbol">Symbol: UNF</div>
+                </div>
+            </div>
+            
+            <div class="token-stats">
+                <div class="stat-item">
+                    <div class="stat-label">Decimals</div>
+                    <div class="stat-value">18</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Network</div>
+                    <div class="stat-value">ETH</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Type</div>
+                    <div class="stat-value">ERC-20</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contract-address">
+            <label>Token Contract Address</label>
+            <div class="address-input">
+                <input type="text" id="contractAddress" value="0x0000000000000000000000000000000000000000" readonly>
+                <button class="btn-copy" onclick="copyAddress()">
+                    <i class="fas fa-copy"></i> Copy
+                </button>
+            </div>
+        </div>
+        
+        <button class="btn-add" id="addBtn" onclick="addToken()">
+            <i class="fas fa-plus-circle"></i>
+            Add UNF to MetaMask
+        </button>
+        
+        <a href="ADD_TOKEN_GUIDE.md" class="btn-manual" target="_blank">
+            📖 View Manual Instructions
+        </a>
+        
+        <div class="steps">
+            <h3>How to Add Token:</h3>
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-text">Click "Add UNF to MetaMask" button above</div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-text">MetaMask popup will appear with token details</div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-text">Click "Add Token" then "Confirm"</div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-text">UNF token will appear in your MetaMask wallet!</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Token Configuration (UPDATE AFTER DEPLOYMENT)
+        const TOKEN_CONFIG = {
+            address: "0x09Cc3AF5bf23b313a16854Eac1BFa2a4dA094009", // UPDATE THIS AFTER DEPLOYMENT
+            symbol: "UNF",
+            decimals: 18,
+            name: "Unifast Token"
+        };
+        
+        // Update contract address display
+        document.getElementById('contractAddress').value = TOKEN_CONFIG.address;
+        
+        // Check MetaMask on load
+        window.addEventListener('DOMContentLoaded', async () => {
+            if (typeof window.ethereum === 'undefined') {
+                showStatus('MetaMask not installed! Please install it first.', 'error');
+                document.getElementById('addBtn').disabled = true;
+            } else {
+                try {
+                    const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+                    const chainIdInt = parseInt(chainId, 16);
+                    
+                    let networkName = 'Unknown';
+                    if (chainIdInt === 1) networkName = 'Ethereum Mainnet';
+                    else if (chainIdInt === 11155111) networkName = 'Sepolia Testnet';
+                    
+                    showStatus(`Connected to ${networkName}`, 'success');
+                } catch (error) {
+                    console.log('Network check:', error);
+                }
+            }
+        });
+        
+        async function addToken() {
+            const addBtn = document.getElementById('addBtn');
+            
+            // Check MetaMask
+            if (typeof window.ethereum === 'undefined') {
+                showStatus('Please install MetaMask first!', 'error');
+                return;
+            }
+            
+            // Check if contract address is set
+            if (TOKEN_CONFIG.address === "0x0000000000000000000000000000000000000000") {
+                showStatus('⚠️ Contract address not configured yet. Please deploy contracts first!', 'error');
+                return;
+            }
+            
+            try {
+                // Show loading
+                addBtn.disabled = true;
+                addBtn.innerHTML = '<div class="spinner"></div> Adding...';
+                
+                showStatus('Opening MetaMask...', 'info');
+                
+                // Add token to MetaMask
+                const wasAdded = await window.ethereum.request({
+                    method: 'wallet_watchAsset',
+                    params: {
+                        type: 'ERC20',
+                        options: {
+                            address: TOKEN_CONFIG.address,
+                            symbol: TOKEN_CONFIG.symbol,
+                            decimals: TOKEN_CONFIG.decimals,
+                            name: TOKEN_CONFIG.name,
+                        },
+                    },
+                });
+                
+                if (wasAdded) {
+                    showStatus('✅ UNF token successfully added to MetaMask!', 'success');
+                    addBtn.innerHTML = '<i class="fas fa-check-circle"></i> Token Added!';
+                } else {
+                    showStatus('❌ Failed to add token. Please try again.', 'error');
+                    addBtn.innerHTML = '<i class="fas fa-plus-circle"></i> Add UNF to MetaMask';
+                    addBtn.disabled = false;
+                }
+                
+            } catch (error) {
+                console.error('Add token error:', error);
+                
+                let errorMessage = 'Failed to add token. ';
+                
+                if (error.code === 4001) {
+                    errorMessage += 'You rejected the request.';
+                } else if (error.message.includes('network')) {
+                    errorMessage += 'Wrong network. Please switch to Ethereum/Sepolia.';
+                } else {
+                    errorMessage += error.message;
+                }
+                
+                showStatus(errorMessage, 'error');
+                addBtn.innerHTML = '<i class="fas fa-plus-circle"></i> Add UNF to MetaMask';
+                addBtn.disabled = false;
+            }
+        }
+        
+        function showStatus(message, type = 'info') {
+            const statusBox = document.getElementById('statusBox');
+            const statusIcon = document.getElementById('statusIcon');
+            const statusText = document.getElementById('statusText');
+            
+            statusBox.className = `status-box show ${type}`;
+            
+            switch(type) {
+                case 'success':
+                    statusIcon.textContent = '✅';
+                    break;
+                case 'error':
+                    statusIcon.textContent = '❌';
+                    break;
+                default:
+                    statusIcon.textContent = 'ℹ️';
+            }
+            
+            statusText.textContent = message;
+        }
+        
+        function copyAddress() {
+            const input = document.getElementById('contractAddress');
+            input.select();
+            input.setSelectionRange(0, 99999);
+            
+            navigator.clipboard.writeText(input.value).then(() => {
+                const copyBtn = document.querySelector('.btn-copy');
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                }, 2000);
+                
+                showStatus('Contract address copied to clipboard!', 'success');
+            }).catch(err => {
+                showStatus('Failed to copy address', 'error');
+            });
+        }
+        
+        // Listen for network changes
+        if (typeof window.ethereum !== 'undefined') {
+            window.ethereum.on('chainChanged', () => {
+                window.location.reload();
+            });
+            
+            window.ethereum.on('accountsChanged', () => {
+                window.location.reload();
+            });
+        }
+    </script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</body>
+</html>

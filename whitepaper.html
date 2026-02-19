@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whitepaper - Unifast Blockchain</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/docs.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .whitepaper-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.8;
+        }
+        
+        .whitepaper-section {
+            margin-bottom: 3rem;
+        }
+        
+        .whitepaper-section h1 {
+            font-size: 2.5rem;
+            color: var(--primary-light);
+            margin-bottom: 1rem;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+        
+        .whitepaper-section h2 {
+            font-size: 1.75rem;
+            color: var(--white);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .whitepaper-section h3 {
+            font-size: 1.25rem;
+            color: var(--gray-300);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .whitepaper-section p {
+            color: var(--gray-300);
+            margin-bottom: 1rem;
+        }
+        
+        .whitepaper-section ul,
+        .whitepaper-section ol {
+            color: var(--gray-300);
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+        }
+        
+        .whitepaper-section li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .info-box {
+            background: var(--gray-800);
+            border: 1px solid var(--gray-700);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .info-box h4 {
+            color: var(--primary-light);
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+        
+        .contract-addresses {
+            background: var(--gray-900);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.875rem;
+        }
+        
+        .contract-addresses h3 {
+            color: var(--primary-light);
+            margin-top: 0;
+        }
+        
+        .contract-item {
+            margin: 1rem 0;
+            padding: 0.75rem;
+            background: var(--gray-800);
+            border-radius: 8px;
+        }
+        
+        .contract-label {
+            color: var(--gray-400);
+            font-weight: 600;
+        }
+        
+        .contract-value {
+            color: var(--primary-light);
+            word-break: break-all;
+        }
+        
+        .toc {
+            background: var(--gray-800);
+            border: 1px solid var(--gray-700);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .toc h3 {
+            color: var(--primary-light);
+            margin-top: 0;
+        }
+        
+        .toc ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .toc li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .toc a {
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+        
+        .toc a:hover {
+            color: var(--primary-light);
+        }
+        
+        .toc-number {
+            color: var(--primary);
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: var(--gray-800);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-700);
+        }
+        
+        th {
+            background: var(--gray-900);
+            color: var(--primary-light);
+            font-weight: 600;
+        }
+        
+        td {
+            color: var(--gray-300);
+        }
+        
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 2rem 0;
+            transition: all var(--transition-base);
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+    </style>
+</head>
+<body class="docs-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-cube"></i>
+                    <span>Unifast</span>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="index.html#tokenomics">Tokenomics</a></li>
+                    <li><a href="docs.html">Docs</a></li>
+                    <li><a href="whitepaper.html" class="active">Whitepaper</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="dashboard.html" class="btn btn-primary">
+                        <i class="fas fa-chart-line"></i>
+                        Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Whitepaper Content -->
+    <main class="whitepaper-content">
+        
+        <div class="whitepaper-section">
+            <h1>📄 Unifast Blockchain Whitepaper</h1>
+            <p class="lead">
+                <strong>Version:</strong> 1.0.0 &nbsp;|&nbsp; 
+                <strong>Date:</strong> February 20, 2026 &nbsp;|&nbsp; 
+                <strong>Status:</strong> Production Ready (Testnet Deployed)
+            </p>
+            
+            <a href="../WHITEPAPER.md" class="download-btn" download>
+                <i class="fas fa-download"></i>
+                Download Whitepaper (PDF)
+            </a>
+        </div>
+
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h3><i class="fas fa-list"></i> Table of Contents</h3>
+            <ul>
+                <li><a href="#executive-summary"><span class="toc-number">1.</span>Executive Summary</a></li>
+                <li><a href="#introduction"><span class="toc-number">2.</span>Introduction</a></li>
+                <li><a href="#problem-statement"><span class="toc-number">3.</span>Problem Statement</a></li>
+                <li><a href="#solution"><span class="toc-number">4.</span>Solution</a></li>
+                <li><a href="#platform-architecture"><span class="toc-number">5.</span>Platform Architecture</a></li>
+                <li><a href="#token-economics"><span class="toc-number">6.</span>Token Economics</a></li>
+                <li><a href="#staking-mechanism"><span class="toc-number">7.</span>Staking Mechanism</a></li>
+                <li><a href="#governance"><span class="toc-number">8.</span>Governance</a></li>
+                <li><a href="#security"><span class="toc-number">9.</span>Security</a></li>
+                <li><a href="#roadmap"><span class="toc-number">10.</span>Roadmap</a></li>
+                <li><a href="#contract-addresses"><span class="toc-number">11.</span>Contract Addresses</a></li>
+            </ul>
+        </div>
+
+        <!-- Executive Summary -->
+        <div class="whitepaper-section" id="executive-summary">
+            <h2>1. Executive Summary</h2>
+            <p>
+                <strong>Unifast Blockchain</strong> is a decentralized staking platform built on Ethereum that enables users to earn passive income on their tokens through a secure and transparent staking mechanism.
+            </p>
+            
+            <div class="info-box">
+                <h4><i class="fas fa-star"></i> Key Highlights</h4>
+                <ul>
+                    <li><strong>Token Name:</strong> Unifast Token (UNF)</li>
+                    <li><strong>Token Standard:</strong> ERC-20</li>
+                    <li><strong>Max Supply:</strong> 1,000,000,000 UNF (1 Billion)</li>
+                    <li><strong>Initial Supply:</strong> 10,000,000 UNF (10 Million)</li>
+                    <li><strong>Staking APY:</strong> 8-12% (Tiered system)</li>
+                    <li><strong>Network:</strong> Ethereum (Sepolia Testnet deployed)</li>
+                </ul>
+            </div>
+            
+            <p><strong>Mission:</strong> To provide a secure, transparent, and accessible staking platform that allows token holders to earn consistent rewards while contributing to the stability and growth of the ecosystem.</p>
+        </div>
+
+        <!-- Introduction -->
+        <div class="whitepaper-section" id="introduction">
+            <h2>2. Introduction</h2>
+            
+            <h3>2.1 Background</h3>
+            <p>
+                The decentralized finance (DeFi) ecosystem has grown exponentially, with staking becoming one of the most popular ways for crypto holders to earn passive income. However, many existing staking platforms suffer from complex user interfaces, high gas fees, security vulnerabilities, unsustainable reward models, and lack of transparency.
+            </p>
+            
+            <h3>2.2 Vision</h3>
+            <p>Unifast Blockchain aims to solve these problems by providing:</p>
+            <ul>
+                <li><strong>Simplicity:</strong> Easy-to-use platform accessible to everyone</li>
+                <li><strong>Security:</strong> Audited smart contracts with multiple safety mechanisms</li>
+                <li><strong>Sustainability:</strong> Conservative and sustainable reward rates</li>
+                <li><strong>Transparency:</strong> All transactions and rewards are on-chain and verifiable</li>
+            </ul>
+        </div>
+
+        <!-- Problem Statement -->
+        <div class="whitepaper-section" id="problem-statement">
+            <h2>3. Problem Statement</h2>
+            
+            <h3>3.1 Current Challenges in Staking</h3>
+            
+            <h4>Security Concerns</h4>
+            <ul>
+                <li>Many staking platforms have been hacked</li>
+                <li>Lack of proper security audits</li>
+                <li>No emergency mechanisms</li>
+            </ul>
+            
+            <h4>Complexity</h4>
+            <ul>
+                <li>Complicated user interfaces</li>
+                <li>Multiple steps to stake/unstake</li>
+                <li>Poor documentation</li>
+            </ul>
+            
+            <h4>Unsustainable Rewards</h4>
+            <ul>
+                <li>Unrealistic APY promises (100%+)</li>
+                <li>Ponzi-like tokenomics</li>
+                <li>Inflation without utility</li>
+            </ul>
+        </div>
+
+        <!-- Solution -->
+        <div class="whitepaper-section" id="solution">
+            <h2>4. Solution</h2>
+            
+            <h3>4.1 Unifast Platform Features</h3>
+            
+            <div class="info-box">
+                <h4><i class="fas fa-shield-alt"></i> Security First</h4>
+                <ul>
+                    <li>OpenZeppelin battle-tested contracts</li>
+                    <li>Reentrancy protection</li>
+                    <li>Overflow/underflow protection</li>
+                    <li>Emergency pause mechanism</li>
+                    <li>Rate limiting on governance changes</li>
+                </ul>
+            </div>
+            
+            <div class="info-box">
+                <h4><i class="fas fa-chart-line"></i> Sustainable Economics</h4>
+                <ul>
+                    <li>Conservative 2% APY</li>
+                    <li>Max supply cap (1 Billion UNF)</li>
+                    <li>Rewards minted only when claimed</li>
+                    <li>No inflationary pressure beyond cap</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Token Economics -->
+        <div class="whitepaper-section" id="token-economics">
+            <h2>6. Token Economics</h2>
+            
+            <h3>6.1 Token Overview</h3>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Token Name</strong></td>
+                        <td>Unifast Token</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Symbol</strong></td>
+                        <td>UNF</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Token Standard</strong></td>
+                        <td>ERC-20</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Blockchain</strong></td>
+                        <td>Ethereum</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Decimals</strong></td>
+                        <td>18</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Max Supply</strong></td>
+                        <td>1,000,000,000 UNF</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Initial Supply</strong></td>
+                        <td>10,000,000 UNF</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>6.2 Token Distribution</h3>
+            <p><strong>Max Supply: 1,000,000,000 UNF (100%)</strong></p>
+            <ul>
+                <li><strong>Initial Supply:</strong> 10,000,000 UNF (1%) - Deployer/Team</li>
+                <li><strong>Reserved for Minting:</strong> 990,000,000 UNF (99%)
+                    <ul>
+                        <li>Staking Rewards: 500,000,000 UNF (50%)</li>
+                        <li>Development: 200,000,000 UNF (20%)</li>
+                        <li>Marketing: 150,000,000 UNF (15%)</li>
+                        <li>Partnerships: 100,000,000 UNF (10%)</li>
+                        <li>Reserve/Emergency: 40,000,000 UNF (4%)</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Staking Mechanism -->
+        <div class="whitepaper-section" id="staking-mechanism">
+            <h2>7. Staking Mechanism</h2>
+            
+            <h3>7.1 Staking Parameters</h3>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Minimum Stake</td>
+                        <td>1 UNF</td>
+                    </tr>
+                    <tr>
+                        <td>Maximum Stake</td>
+                        <td>1,000,000,000 UNF</td>
+                    </tr>
+                    <tr>
+                        <td>Minimum Duration</td>
+                        <td>24 hours</td>
+                    </tr>
+                    <tr>
+                        <td>Cooldown Period</td>
+                        <td>1 hour</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Base Reward Rate</strong></td>
+                        <td><strong>800 BP (8% APY)</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Max Rate Change</td>
+                        <td>500 BP (5%) per update</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="info-box" style="margin-top: 1.5rem;">
+                <h4><i class="fas fa-layer-group"></i> Tiered APY System</h4>
+                <p>Unifast implements a tiered staking rewards system to incentivize larger and longer-term stakes:</p>
+                <table style="margin-top: 1rem;">
+                    <thead>
+                        <tr>
+                            <th>Tier</th>
+                            <th>Stake Amount</th>
+                            <th>APY</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Bronze</strong></td>
+                            <td>1 - 1,000 UNF</td>
+                            <td>5%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Silver</strong></td>
+                            <td>1,001 - 10,000 UNF</td>
+                            <td>7%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gold</strong></td>
+                            <td>10,001 - 100,000 UNF</td>
+                            <td>10%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Platinum</strong></td>
+                            <td>100,001+ UNF</td>
+                            <td>12%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h3>7.2 Reward Calculation</h3>
+            
+            <div class="contract-addresses">
+                <h3><i class="fas fa-calculator"></i> Formula</h3>
+                <p style="font-family: 'Fira Code', monospace; color: var(--primary-light);">
+                    reward = (stakedAmount / 10000) × rewardRateBP × timeElapsed / SECONDS_PER_YEAR
+                </p>
+            </div>
+            
+            <p><strong>Example:</strong> Stake 10,000 UNF for 30 days at 2% APY = ~16.44 UNF rewards</p>
+        </div>
+
+        <!-- Security -->
+        <div class="whitepaper-section" id="security">
+            <h2>9. Security</h2>
+            
+            <h3>9.1 Security Measures</h3>
+            
+            <div class="info-box">
+                <h4><i class="fas fa-code"></i> Smart Contract Security</h4>
+                <ul>
+                    <li>✅ OpenZeppelin libraries (battle-tested)</li>
+                    <li>✅ ReentrancyGuard on all external functions</li>
+                    <li>✅ Overflow/underflow protection</li>
+                    <li>✅ Input validation on all functions</li>
+                    <li>✅ Access control (role-based)</li>
+                    <li>✅ Pausable mechanism</li>
+                </ul>
+            </div>
+            
+            <div class="info-box">
+                <h4><i class="fas fa-user-shield"></i> Operational Security</h4>
+                <ul>
+                    <li>✅ Multi-sig wallet for admin functions</li>
+                    <li>✅ Timelock on governance changes</li>
+                    <li>✅ Emergency withdrawal mechanism</li>
+                    <li>✅ Rate limiting on critical functions</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Roadmap -->
+        <div class="whitepaper-section" id="roadmap">
+            <h2>10. Roadmap</h2>
+            
+            <h3>Phase 1: Foundation (Q1 2026) ✅ COMPLETED</h3>
+            <ul>
+                <li>✅ Smart contract development</li>
+                <li>✅ Internal testing</li>
+                <li>✅ Testnet deployment (Sepolia)</li>
+                <li>✅ Website development</li>
+                <li>✅ Documentation</li>
+                <li>✅ Community building</li>
+            </ul>
+            
+            <h3>Phase 2: Testing & Audit (Q2 2026) IN PROGRESS</h3>
+            <ul>
+                <li>⏳ Professional security audit</li>
+                <li>⏳ Bug bounty program launch</li>
+                <li>⏳ Extended testnet testing (2-3 months)</li>
+                <li>⏳ Community feedback integration</li>
+            </ul>
+            
+            <h3>Phase 3: Mainnet Launch (Q3 2026) PLANNED</h3>
+            <ul>
+                <li>⏳ Mainnet deployment</li>
+                <li>⏳ Initial liquidity provision</li>
+                <li>⏳ Marketing campaign</li>
+                <li>⏳ Partnership announcements</li>
+                <li>⏳ Exchange listings (DEX)</li>
+            </ul>
+        </div>
+
+        <!-- Contract Addresses -->
+        <div class="whitepaper-section" id="contract-addresses">
+            <h2>11. Contract Addresses (Sepolia Testnet)</h2>
+            
+            <div class="contract-addresses">
+                <h3><i class="fas fa-link"></i> Deployed Contracts</h3>
+                
+                <div class="contract-item">
+                    <div class="contract-label">🪙 Token (UNF):</div>
+                    <div class="contract-value">0x09Cc3AF5bf23b313a16854Eac1BFa2a4dA094009</div>
+                </div>
+                
+                <div class="contract-item">
+                    <div class="contract-label">📈 Staking (8% APY):</div>
+                    <div class="contract-value">0xb164b239E6Ff88f53B6e022b21003C73C7c359e4</div>
+                </div>
+                
+                <div class="contract-item">
+                    <div class="contract-label">⏱️ Timelock:</div>
+                    <div class="contract-value">0x2C5a84925B32740452F7F80688Ce4131C53CCe0c</div>
+                </div>
+                
+                <div class="contract-item">
+                    <div class="contract-label">👤 Deployer:</div>
+                    <div class="contract-value">0xa316f5E72830A6C5F059D74349d2Ccd71fF66F8D</div>
+                </div>
+                
+                <div class="contract-item">
+                    <div class="contract-label">🌐 Network:</div>
+                    <div class="contract-value">Sepolia Testnet</div>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 2rem;">
+                <strong>Verify on Etherscan:</strong><br>
+                <a href="https://sepolia.etherscan.io/token/0xF79da4dDAdF7eA2365e8593A3659fbd2E16DAE39" target="_blank" style="color: var(--primary-light);">
+                    <i class="fas fa-external-link-alt"></i> View Token on Etherscan
+                </a>
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align: center; margin-top: 4rem; padding-top: 2rem; border-top: 2px solid var(--gray-700);">
+            <p style="color: var(--gray-500);">
+                <strong>© 2026 Unifast Blockchain. All rights reserved.</strong><br>
+                Version 1.0.0 | Last Updated: February 20, 2026
+            </p>
+            <p style="color: var(--gray-600); font-size: 0.875rem; margin-top: 1rem;">
+                This whitepaper is for informational purposes only and does not constitute financial, legal, or investment advice.
+            </p>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-cube"></i>
+                        <span>Unifast</span>
+                    </div>
+                    <p>Secure and transparent staking platform built on Ethereum.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Unifast Blockchain. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - Unifast Blockchain</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/docs.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="docs-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-cube"></i>
+                    <span>Unifast</span>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="index.html#tokenomics">Tokenomics</a></li>
+                    <li><a href="index.html#staking">Staking</a></li>
+                    <li><a href="docs.html" class="active">Docs</a></li>
+                    <li><a href="whitepaper.html">Whitepaper</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="dashboard.html" class="btn btn-primary">
+                        <i class="fas fa-chart-line"></i>
+                        Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Docs Container -->
+    <div class="docs-container">
+        <!-- Sidebar -->
+        <aside class="docs-sidebar">
+            <div class="sidebar-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search docs...">
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h4>Getting Started</h4>
+                    <ul>
+                        <li><a href="#introduction" class="active">Introduction</a></li>
+                        <li><a href="#quickstart">Quickstart</a></li>
+                        <li><a href="#installation">Installation</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h4>Smart Contracts</h4>
+                    <ul>
+                        <li><a href="#unifast-token">UnifastToken</a></li>
+                        <li><a href="#staking">Staking Contract</a></li>
+                        <li><a href="#timelock">Timelock Controller</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h4>Deployment</h4>
+                    <ul>
+                        <li><a href="#testnet">Testnet Deployment</a></li>
+                        <li><a href="#mainnet">Mainnet Deployment</a></li>
+                        <li><a href="#verification">Contract Verification</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h4>Security</h4>
+                    <ul>
+                        <li><a href="#audit">Security Audit</a></li>
+                        <li><a href="#best-practices">Best Practices</a></li>
+                        <li><a href="#emergency">Emergency Procedures</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h4>API Reference</h4>
+                    <ul>
+                        <li><a href="#token-api">Token API</a></li>
+                        <li><a href="#staking-api">Staking API</a></li>
+                        <li><a href="#events">Events</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="docs-content">
+            <!-- Introduction -->
+            <section id="introduction" class="doc-section">
+                <h1>Introduction</h1>
+                <p class="lead">
+                    Unifast Blockchain is a secure and efficient staking platform built on Ethereum, 
+                    enabling users to earn passive income on their UNF tokens.
+                </p>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Secure</h3>
+                        <p>Audited smart contracts with comprehensive security measures</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-bolt"></i>
+                        <h3>Efficient</h3>
+                        <p>Optimized for low gas fees and fast transactions</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-code"></i>
+                        <h3>Open Source</h3>
+                        <p>Fully auditable code on GitHub</p>
+                    </div>
+                </div>
+                
+                <h2>Key Features</h2>
+                <ul class="feature-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>ERC20 Token</strong>
+                            <p>UnifastToken (UNF) with maximum supply cap of 10M tokens</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Staking Rewards</strong>
+                            <p>Earn up to 2% APY on staked tokens</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Flexible Staking</strong>
+                            <p>Unstake anytime after 24-hour minimum period</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Decentralized Governance</strong>
+                            <p>Community-driven decisions with timelock protection</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Quickstart -->
+            <section id="quickstart" class="doc-section">
+                <h1>Quickstart</h1>
+                <p>Get started with Unifast Blockchain in minutes.</p>
+                
+                <h2>Prerequisites</h2>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Requirements</span>
+                        <button class="copy-btn"><i class="fas fa-copy"></i></button>
+                    </div>
+                    <pre><code class="language-bash">- Node.js v16+
+- npm v8+
+- MetaMask or Web3 wallet
+- Ethereum (for mainnet) or Sepolia ETH (for testnet)</code></pre>
+                </div>
+                
+                <h2>Installation</h2>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Bash</span>
+                        <button class="copy-btn"><i class="fas fa-copy"></i></button>
+                    </div>
+                    <pre><code class="language-bash"># Clone the repository
+git clone https://github.com/unifast/unifast-blockchain.git
+cd unifast-blockchain
+
+# Install dependencies
+npm install
+
+# Compile contracts
+npm run compile
+
+# Run tests
+npm test</code></pre>
+                </div>
+            </section>
+
+            <!-- UnifastToken -->
+            <section id="unifast-token" class="doc-section">
+                <h1>UnifastToken Contract</h1>
+                <p>ERC20 token with access control and pausable functionality.</p>
+                
+                <div class="contract-info">
+                    <div class="contract-header">
+                        <span class="contract-name">UnifastToken.sol</span>
+                        <a href="#" class="btn btn-sm"><i class="fab fa-github"></i> View on GitHub</a>
+                    </div>
+                </div>
+                
+                <h2>Key Functions</h2>
+                
+                <div class="function-doc">
+                    <h3>mint</h3>
+                    <div class="code-block">
+                        <pre><code class="language-solidity">function mint(address to, uint256 amount) external onlyRole(MINTER_ROLE) whenNotPaused</code></pre>
+                    </div>
+                    <p>Mints new tokens to a specified address. Only accounts with MINTER_ROLE can call this function.</p>
+                    <table class="params-table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>to</code></td>
+                                <td><code>address</code></td>
+                                <td>Recipient address</td>
+                            </tr>
+                            <tr>
+                                <td><code>amount</code></td>
+                                <td><code>uint256</code></td>
+                                <td>Amount to mint</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="function-doc">
+                    <h3>burn</h3>
+                    <div class="code-block">
+                        <pre><code class="language-solidity">function burn(uint256 amount) external whenNotPaused</code></pre>
+                    </div>
+                    <p>Burns tokens from caller's balance. Anyone can burn their own tokens.</p>
+                </div>
+                
+                <div class="function-doc">
+                    <h3>transferAdminRole</h3>
+                    <div class="code-block">
+                        <pre><code class="language-solidity">function transferAdminRole(address newAdmin) external onlyRole(DEFAULT_ADMIN_ROLE)</code></pre>
+                    </div>
+                    <p>Transfers admin role to new address. Transfers DEFAULT_ADMIN_ROLE, MINTER_ROLE, and PAUSER_ROLE.</p>
+                </div>
+            </section>
+
+            <!-- Staking Contract -->
+            <section id="staking" class="doc-section">
+                <h1>Staking Contract</h1>
+                <p>Stake UNF tokens and earn rewards based on time and reward rate.</p>
+                
+                <div class="contract-info">
+                    <div class="contract-header">
+                        <span class="contract-name">Staking.sol</span>
+                        <a href="#" class="btn btn-sm"><i class="fab fa-github"></i> View on GitHub</a>
+                    </div>
+                </div>
+                
+                <h2>Key Constants</h2>
+                <div class="constants-grid">
+                    <div class="constant-card">
+                        <code>MIN_STAKE_AMOUNT</code>
+                        <span>1 UNF</span>
+                    </div>
+                    <div class="constant-card">
+                        <code>MAX_STAKE_AMOUNT</code>
+                        <span>1,000,000,000 UNF</span>
+                    </div>
+                    <div class="constant-card">
+                        <code>MIN_STAKE_DURATION</code>
+                        <span>24 hours</span>
+                    </div>
+                    <div class="constant-card">
+                        <code>REWARD_RATE_BP</code>
+                        <span>200 BP (2% APY)</span>
+                    </div>
+                </div>
+                
+                <h2>Key Functions</h2>
+                
+                <div class="function-doc">
+                    <h3>stake</h3>
+                    <div class="code-block">
+                        <pre><code class="language-solidity">function stake(uint256 amount) external nonReentrant whenNotPaused</code></pre>
+                    </div>
+                    <p>Stake tokens to earn rewards. Tokens must be approved before staking.</p>
+                </div>
+                
+                <div class="function-doc">
+                    <h3>unstake</h3>
+                    <div class="code-block">
+                        <pre><code class="language-solidity">function unstake(uint256 amount) external nonReentrant whenNotPaused</code></pre>
+                    </div>
+                    <p>Unstake tokens and claim rewards. Minimum stake duration of 24 hours applies.</p>
+                </div>
+                
+                <div class="function-doc">
+                    <h3>claimRewards</h3>
+                    <div class="code-block">
+                        <pre><code class="language-solidity">function claimRewards() external nonReentrant whenNotPaused</code></pre>
+                    </div>
+                    <p>Claim accumulated rewards without unstaking.</p>
+                </div>
+                
+                <div class="function-doc">
+                    <h3>pendingRewards</h3>
+                    <div class="code-block">
+                        <pre><code class="language-solidity">function pendingRewards(address who) external view returns (uint256)</code></pre>
+                    </div>
+                    <p>View function to calculate pending rewards for an address.</p>
+                </div>
+            </section>
+
+            <!-- Testnet Deployment -->
+            <section id="testnet" class="doc-section">
+                <h1>Testnet Deployment</h1>
+                <p>Deploy to Sepolia testnet for testing.</p>
+                
+                <h2>Setup</h2>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>.env</span>
+                    </div>
+                    <pre><code class="language-bash">SEPOLIA_RPC_URL=https://sepolia.infura.io/v3/YOUR_INFURA_KEY
+PRIVATE_KEY=0xYourPrivateKey
+ETHERSCAN_API_KEY=YourEtherscanAPIKey</code></pre>
+                </div>
+                
+                <h2>Deploy</h2>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Bash</span>
+                        <button class="copy-btn"><i class="fas fa-copy"></i></button>
+                    </div>
+                    <pre><code class="language-bash"># Deploy to Sepolia
+npx hardhat run scripts/deploy-production.js --network sepolia
+
+# Verify contracts
+npx hardhat verify --network sepolia &lt;TOKEN_ADDRESS&gt; "1000000000000000000000000"
+npx hardhat verify --network sepolia &lt;STAKING_ADDRESS&gt; "&lt;TOKEN_ADDRESS&gt;" "200"</code></pre>
+                </div>
+                
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>Important:</strong> Test on testnet for at least 2 weeks before mainnet deployment.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mainnet Deployment -->
+            <section id="mainnet" class="doc-section">
+                <h1>Mainnet Deployment</h1>
+                <p>Deploy to Ethereum mainnet for production.</p>
+                
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>
+                        <strong>Warning:</strong> Do not deploy to mainnet without:
+                        <ul>
+                            <li>Security audit completed</li>
+                            <li>Testnet testing (2+ weeks)</li>
+                            <li>Multi-sig wallet configured</li>
+                            <li>Emergency procedures documented</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h2>Setup</h2>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>.env</span>
+                    </div>
+                    <pre><code class="language-bash">MAINNET_RPC_URL=https://mainnet.infura.io/v3/YOUR_INFURA_KEY
+PRIVATE_KEY=0xYourDeploymentWallet
+MULTI_SIG_ADDRESS=0xYourGnosisSafeAddress
+ETHERSCAN_API_KEY=YourEtherscanAPIKey</code></pre>
+                </div>
+                
+                <h2>Deploy</h2>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Bash</span>
+                    </div>
+                    <pre><code class="language-bash"># Deploy to mainnet
+npx hardhat run scripts/deploy-production.js --network mainnet</code></pre>
+                </div>
+            </section>
+
+            <!-- Security Audit -->
+            <section id="audit" class="doc-section">
+                <h1>Security Audit</h1>
+                <p>Our commitment to security and audit status.</p>
+                
+                <h2>Audit Status</h2>
+                <div class="audit-status">
+                    <div class="status-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Pending Audit</h3>
+                        <p>Schedule audit with reputable firm</p>
+                    </div>
+                </div>
+                
+                <h2>Recommended Audit Firms</h2>
+                <ul class="audit-firms">
+                    <li>
+                        <strong>CertiK</strong>
+                        <a href="https://certik.com" target="_blank">certik.com</a>
+                    </li>
+                    <li>
+                        <strong>OpenZeppelin</strong>
+                        <a href="https://openzeppelin.com" target="_blank">openzeppelin.com</a>
+                    </li>
+                    <li>
+                        <strong>Trail of Bits</strong>
+                        <a href="https://trailofbits.com" target="_blank">trailofbits.com</a>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Emergency Procedures -->
+            <section id="emergency" class="doc-section">
+                <h1>Emergency Procedures</h1>
+                <p>What to do in case of security incidents.</p>
+                
+                <h2>Emergency Pause</h2>
+                <p>If you suspect an exploit, pause contracts immediately:</p>
+                
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Via Gnosis Safe</span>
+                    </div>
+                    <pre><code class="language-javascript">// 1. Go to https://app.safe.global
+// 2. Create new transaction
+// 3. Target: Token contract address
+// 4. Function: pause()
+// 5. Collect signatures
+// 6. Execute
+
+// Repeat for Staking contract</code></pre>
+                </div>
+                
+                <h2>Emergency Contacts</h2>
+                <div class="contacts-grid">
+                    <div class="contact-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Security Lead</h4>
+                        <p>security@unifast.example</p>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-headset"></i>
+                        <h4>Support</h4>
+                        <p>support@unifast.example</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-cube"></i>
+                        <span>Unifast</span>
+                    </div>
+                    <p>Secure and transparent staking platform built on Ethereum.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Unifast Blockchain. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    <script src="js/docs.js"></script>
+</body>
+</html>

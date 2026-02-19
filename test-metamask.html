@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test MetaMask - Unifast</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #111827;
+            color: white;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #1f2937;
+            border-radius: 16px;
+            padding: 2rem;
+        }
+        
+        h1 {
+            color: #6366f1;
+            margin-bottom: 1rem;
+        }
+        
+        .status-box {
+            background: #374151;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #4b5563;
+        }
+        
+        .status-item:last-child {
+            border-bottom: none;
+        }
+        
+        .status-label {
+            color: #9ca3af;
+        }
+        
+        .status-value {
+            font-weight: 600;
+        }
+        
+        .status-value.success {
+            color: #10b981;
+        }
+        
+        .status-value.error {
+            color: #ef4444;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #6366f1 0%, #0ea5e9 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 0.5rem;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .log-box {
+            background: #111827;
+            border: 1px solid #374151;
+            border-radius: 12px;
+            padding: 1rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.875rem;
+            max-height: 400px;
+            overflow-y: auto;
+            margin: 1rem 0;
+        }
+        
+        .log-entry {
+            padding: 0.25rem 0;
+            border-bottom: 1px solid #1f2937;
+        }
+        
+        .log-entry.info {
+            color: #0ea5e9;
+        }
+        
+        .log-entry.success {
+            color: #10b981;
+        }
+        
+        .log-entry.error {
+            color: #ef4444;
+        }
+        
+        .log-entry.warn {
+            color: #f59e0b;
+        }
+        
+        .button-group {
+            margin: 1rem 0;
+        }
+        
+        .alert {
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+        
+        .alert-info {
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            color: #0ea5e9;
+        }
+        
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #10b981;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🦊 MetaMask Connection Test</h1>
+        <p style="color: #9ca3af;">Test your MetaMask wallet connection to Unifast Blockchain</p>
+        
+        <div class="alert alert-info">
+            <strong>ℹ️ Instructions:</strong> Make sure MetaMask is installed and unlocked. Click "Connect Wallet" to test the connection.
+        </div>
+        
+        <div class="status-box">
+            <h3 style="margin-top: 0; margin-bottom: 1rem;">Connection Status</h3>
+            <div class="status-item">
+                <span class="status-label">MetaMask Installed</span>
+                <span class="status-value" id="metamaskStatus">Checking...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Wallet Connected</span>
+                <span class="status-value" id="connectedStatus">Not Connected</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Wallet Address</span>
+                <span class="status-value" id="addressStatus">-</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Network</span>
+                <span class="status-value" id="networkStatus">-</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Balance</span>
+                <span class="status-value" id="balanceStatus">-</span>
+            </div>
+        </div>
+        
+        <div class="button-group">
+            <button class="btn" id="connectBtn" onclick="connectWallet()">
+                🔗 Connect Wallet
+            </button>
+            <button class="btn" id="disconnectBtn" onclick="disconnectWallet()" style="background: #374151;" disabled>
+                🔌 Disconnect
+            </button>
+        </div>
+        
+        <div class="status-box">
+            <h3 style="margin-top: 0; margin-bottom: 1rem;">Contract Status</h3>
+            <div class="status-item">
+                <span class="status-label">Token Contract</span>
+                <span class="status-value" id="tokenStatus">Not Initialized</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Staking Contract</span>
+                <span class="status-value" id="stakingStatus">Not Initialized</span>
+            </div>
+        </div>
+        
+        <h3>Activity Log</h3>
+        <div class="log-box" id="logBox">
+            <div class="log-entry info">System initialized...</div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let provider = null;
+        let signer = null;
+        let userAddress = null;
+        
+        // Logging function
+        function log(message, type = 'info') {
+            const logBox = document.getElementById('logBox');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            const timestamp = new Date().toLocaleTimeString();
+            entry.textContent = `[${timestamp}] ${message}`;
+            logBox.appendChild(entry);
+            logBox.scrollTop = logBox.scrollHeight;
+            console.log(message);
+        }
+        
+        // Update status
+        function updateStatus(elementId, value, type = '') {
+            const el = document.getElementById(elementId);
+            if (el) {
+                el.textContent = value;
+                el.className = `status-value ${type}`;
+            }
+        }
+        
+        // Check MetaMask on load
+        window.addEventListener('DOMContentLoaded', () => {
+            log('Checking for MetaMask...', 'info');
+            
+            if (typeof window.ethereum !== 'undefined') {
+                log('MetaMask detected!', 'success');
+                updateStatus('metamaskStatus', '✅ Yes', 'success');
+                
+                // Auto-check if already connected
+                checkExistingConnection();
+            } else {
+                log('MetaMask not installed', 'error');
+                updateStatus('metamaskStatus', '❌ No - Please install MetaMask', 'error');
+            }
+        });
+        
+        // Check existing connection
+        async function checkExistingConnection() {
+            try {
+                const accounts = await ethereum.request({ method: 'eth_accounts' });
+                if (accounts.length > 0) {
+                    log('Wallet already connected', 'success');
+                    updateConnectedState(accounts[0]);
+                }
+            } catch (error) {
+                log('Error checking existing connection: ' + error.message, 'error');
+            }
+        }
+        
+        // Connect wallet
+        async function connectWallet() {
+            const connectBtn = document.getElementById('connectBtn');
+            connectBtn.disabled = true;
+            connectBtn.textContent = 'Connecting...';
+            
+            try {
+                log('Requesting wallet connection...', 'info');
+                
+                if (!provider) {
+                    provider = new ethers.providers.Web3Provider(window.ethereum);
+                    log('Provider initialized', 'success');
+                }
+                
+                const accounts = await provider.send("eth_requestAccounts", []);
+                
+                if (accounts.length === 0) {
+                    throw new Error('No accounts found');
+                }
+                
+                signer = provider.getSigner();
+                userAddress = accounts[0];
+                
+                log(`Wallet connected: ${userAddress}`, 'success');
+                updateConnectedState(userAddress);
+                
+                // Load balance
+                await loadBalance();
+                
+                // Initialize contracts
+                initializeContracts();
+                
+            } catch (error) {
+                log('Connection error: ' + error.message, 'error');
+                
+                if (error.code === 4001) {
+                    alert('You rejected the connection request. Please click "Connect" when MetaMask prompts you.');
+                }
+            } finally {
+                connectBtn.disabled = false;
+                connectBtn.textContent = '🔗 Connect Wallet';
+            }
+        }
+        
+        // Update UI for connected state
+        function updateConnectedState(address) {
+            updateStatus('connectedStatus', '✅ Connected', 'success');
+            updateStatus('addressStatus', `${address.slice(0, 6)}...${address.slice(-4)}`, 'success');
+            
+            document.getElementById('connectBtn').disabled = true;
+            document.getElementById('disconnectBtn').disabled = false;
+        }
+        
+        // Load balance
+        async function loadBalance() {
+            try {
+                log('Loading balance...', 'info');
+                const balance = await provider.getBalance(userAddress);
+                const balanceEth = ethers.utils.formatEther(balance);
+                updateStatus('balanceStatus', `${parseFloat(balanceEth).toFixed(4)} ETH`, 'success');
+                log(`Balance: ${balanceEth} ETH`, 'success');
+            } catch (error) {
+                log('Error loading balance: ' + error.message, 'error');
+                updateStatus('balanceStatus', 'Error', 'error');
+            }
+        }
+        
+        // Initialize contracts
+        function initializeContracts() {
+            log('Checking contract addresses...', 'info');
+            
+            // Note: Contracts need to be deployed first
+            const tokenAddress = "0x0000000000000000000000000000000000000000"; // UPDATE AFTER DEPLOYMENT
+            const stakingAddress = "0x0000000000000000000000000000000000000000"; // UPDATE AFTER DEPLOYMENT
+            
+            if (tokenAddress === "0x0000000000000000000000000000000000000000") {
+                log('⚠️ Token contract not configured yet. Deploy contracts first!', 'warn');
+                updateStatus('tokenStatus', '⚠️ Not Configured', 'error');
+            } else {
+                log('Token contract configured', 'success');
+                updateStatus('tokenStatus', '✅ Configured', 'success');
+            }
+            
+            if (stakingAddress === "0x0000000000000000000000000000000000000000") {
+                log('⚠️ Staking contract not configured yet. Deploy contracts first!', 'warn');
+                updateStatus('stakingStatus', '⚠️ Not Configured', 'error');
+            } else {
+                log('Staking contract configured', 'success');
+                updateStatus('stakingStatus', '✅ Configured', 'success');
+            }
+        }
+        
+        // Disconnect wallet
+        function disconnectWallet() {
+            provider = null;
+            signer = null;
+            userAddress = null;
+            
+            updateStatus('connectedStatus', 'Not Connected', '');
+            updateStatus('addressStatus', '-', '');
+            updateStatus('balanceStatus', '-', '');
+            updateStatus('tokenStatus', 'Not Initialized', '');
+            updateStatus('stakingStatus', 'Not Initialized', '');
+            
+            document.getElementById('connectBtn').disabled = false;
+            document.getElementById('disconnectBtn').disabled = true;
+            
+            log('Wallet disconnected', 'info');
+        }
+        
+        // Handle account changes
+        if (typeof window.ethereum !== 'undefined') {
+            window.ethereum.on('accountsChanged', (accounts) => {
+                if (accounts.length === 0) {
+                    log('Wallet disconnected', 'warn');
+                    disconnectWallet();
+                } else {
+                    log('Account changed', 'info');
+                    updateConnectedState(accounts[0]);
+                    loadBalance();
+                }
+            });
+            
+            window.ethereum.on('chainChanged', () => {
+                log('Network changed, reloading...', 'info');
+                window.location.reload();
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard V2 - Unifast Blockchain</title>
+    <link rel="stylesheet" href="css/style-v2.css">
+    <link rel="stylesheet" href="css/dashboard-v2.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-page-v2">
+    <!-- Navigation -->
+    <nav class="navbar navbar-v2">
+        <div class="container">
+            <div class="nav-content-v2">
+                <a href="index-v2.html" class="logo-v2">
+                    <i class="fas fa-cube"></i>
+                    <span>Unifast <span class="version-badge">V2</span></span>
+                </a>
+                <ul class="nav-menu-v2">
+                    <li><a href="index-v2.html">Home</a></li>
+                    <li><a href="index-v2.html#features">Features</a></li>
+                    <li><a href="index-v2.html#tiers">Tiers</a></li>
+                    <li><a href="index-v2.html#staking">Staking</a></li>
+                </ul>
+                <div class="nav-actions-v2">
+                    <button class="btn-connect-v2" id="connectWallet">
+                        <i class="fas fa-wallet"></i>
+                        <span>Connect Wallet</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container-v2">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar-v2">
+            <nav class="sidebar-nav-v2">
+                <a href="#overview" class="nav-item-v2 active">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#stake" class="nav-item-v2">
+                    <i class="fas fa-coins"></i>
+                    <span>Stake</span>
+                </a>
+                <a href="#rewards" class="nav-item-v2">
+                    <i class="fas fa-gift"></i>
+                    <span>Rewards</span>
+                </a>
+                <a href="#locks" class="nav-item-v2">
+                    <i class="fas fa-lock"></i>
+                    <span>Lock Periods</span>
+                </a>
+                <a href="#history" class="nav-item-v2">
+                    <i class="fas fa-history"></i>
+                    <span>History</span>
+                </a>
+                <a href="#settings" class="nav-item-v2">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer-v2">
+                <div class="tier-status-v2">
+                    <label>Your Tier</label>
+                    <div class="tier-badge-v2" id="sidebarTier">
+                        <i class="fas fa-crown"></i> Not Staked
+                    </div>
+                </div>
+                <a href="index-v2.html" class="help-link-v2">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Home</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main-v2">
+            <!-- Welcome Banner -->
+            <div class="welcome-banner-v2" id="welcomeBanner">
+                <div class="welcome-content-v2">
+                    <h1>Dashboard V2</h1>
+                    <p>Manage your staking with enhanced features</p>
+                </div>
+                <div class="wallet-info-v2">
+                    <div class="wallet-address-v2" id="walletAddress">
+                        <i class="fas fa-wallet"></i>
+                        <span>Not Connected</span>
+                    </div>
+                    <div class="wallet-balance-v2">
+                        <span class="label">Balance:</span>
+                        <span class="value" id="walletBalance">0.00 UNF</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overview Section -->
+            <section id="overview" class="dashboard-section-v2">
+                <h2 class="section-title-v2">Overview</h2>
+
+                <div class="stats-grid-v2">
+                    <div class="stat-card-v2">
+                        <div class="stat-header-v2">
+                            <span class="stat-label-v2">Total Staked</span>
+                            <i class="fas fa-coins stat-icon-v2"></i>
+                        </div>
+                        <div class="stat-value-v2" id="totalStaked">0.00</div>
+                        <div class="stat-sub-v2">UNF</div>
+                        <div class="stat-change-v2 positive" id="stakedChange">+0%</div>
+                    </div>
+
+                    <div class="stat-card-v2">
+                        <div class="stat-header-v2">
+                            <span class="stat-label-v2">Pending Rewards</span>
+                            <i class="fas fa-gift stat-icon-v2 rewards"></i>
+                        </div>
+                        <div class="stat-value-v2 rewards" id="pendingRewards">0.00</div>
+                        <div class="stat-sub-v2">UNF</div>
+                        <div class="stat-change-v2 positive" id="rewardsChange">+$0.00</div>
+                    </div>
+
+                    <div class="stat-card-v2">
+                        <div class="stat-header-v2">
+                            <span class="stat-label-v2">Total Earned</span>
+                            <i class="fas fa-chart-line stat-icon-v2 earned"></i>
+                        </div>
+                        <div class="stat-value-v2" id="totalEarned">0.00</div>
+                        <div class="stat-sub-v2">UNF</div>
+                        <div class="stat-change-v2" id="earnedChange">All time</div>
+                    </div>
+
+                    <div class="stat-card-v2">
+                        <div class="stat-header-v2">
+                            <span class="stat-label-v2">Effective APY</span>
+                            <i class="fas fa-percent stat-icon-v2 apy"></i>
+                        </div>
+                        <div class="stat-value-v2 apy" id="effectiveApy">2.00</div>
+                        <div class="stat-sub-v2">%</div>
+                        <div class="stat-breakdown-v2" id="apyBreakdown">Base: 2%</div>
+                    </div>
+                </div>
+
+                <!-- Chart -->
+                <div class="chart-card-v2">
+                    <div class="chart-header-v2">
+                        <h3>Rewards Accumulation</h3>
+                        <div class="chart-filters-v2">
+                            <button class="filter-btn-v2 active" data-period="7d">7D</button>
+                            <button class="filter-btn-v2" data-period="30d">30D</button>
+                            <button class="filter-btn-v2" data-period="90d">90D</button>
+                            <button class="filter-btn-v2" data-period="1y">1Y</button>
+                        </div>
+                    </div>
+                    <div class="chart-container-v2">
+                        <canvas id="rewardsChart"></canvas>
+                        <div class="chart-placeholder-v2" id="chartPlaceholder">
+                            <i class="fas fa-chart-area"></i>
+                            <p>Connect wallet and stake to view rewards chart</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions-v2">
+                    <a href="#stake" class="action-card-v2">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Stake Tokens</span>
+                    </a>
+                    <a href="#rewards" class="action-card-v2">
+                        <i class="fas fa-download"></i>
+                        <span>Claim Rewards</span>
+                    </a>
+                    <a href="#locks" class="action-card-v2">
+                        <i class="fas fa-lock"></i>
+                        <span>Lock & Earn More</span>
+                    </a>
+                    <a href="#history" class="action-card-v2">
+                        <i class="fas fa-list"></i>
+                        <span>View History</span>
+                    </a>
+                </div>
+
+                <!-- Tier Progress -->
+                <div class="tier-progress-card-v2">
+                    <h3><i class="fas fa-crown"></i> Your Tier Progress</h3>
+                    <div class="tier-progress-bar-v2">
+                        <div class="tier-progress-fill-v2" id="tierProgressFill" style="width: 0%"></div>
+                    </div>
+                    <div class="tier-progress-info-v2">
+                        <span id="tierProgressText">0 / 1,000 UNF to Silver</span>
+                        <span class="tier-bonus-info-v2" id="tierBonusInfo">Next: +10% bonus</span>
+                    </div>
+                    <div class="tier-benefits-v2">
+                        <div class="benefit-item-v2">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Current: <strong id="currentTierBenefit">Bronze</strong> (0% bonus)</span>
+                        </div>
+                        <div class="benefit-item-v2">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>Next: <strong id="nextTierBenefit">Silver</strong> (+10% bonus)</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stake Section -->
+            <section id="stake" class="dashboard-section-v2">
+                <h2 class="section-title-v2">Stake Tokens</h2>
+
+                <div class="stake-container-v2">
+                    <div class="stake-card-v2">
+                        <div class="stake-header-v2">
+                            <h3>Stake UNF</h3>
+                            <div class="apy-badge-v2">
+                                <i class="fas fa-percent"></i>
+                                <span id="stakeApyDisplay">2% Base APY</span>
+                            </div>
+                        </div>
+
+                        <div class="stake-form-v2">
+                            <div class="form-group-v2">
+                                <label>Stake Amount</label>
+                                <div class="input-group-v2">
+                                    <input type="number" id="stakeAmount" placeholder="0.00" step="0.01" min="1">
+                                    <button class="btn-max-v2" id="btnMax">MAX</button>
+                                </div>
+                                <div class="balance-display-v2">
+                                    Available: <span id="availableBalance">0.00</span> UNF
+                                </div>
+                            </div>
+
+                            <!-- Lock Period Selection -->
+                            <div class="lock-period-selector-v2">
+                                <label><i class="fas fa-clock"></i> Lock Period (Optional)</label>
+                                <div class="lock-options-grid-v2">
+                                    <label class="lock-option-card-v2">
+                                        <input type="radio" name="lockPeriod" value="0" checked>
+                                        <div class="lock-card-content-v2">
+                                            <i class="fas fa-unlock"></i>
+                                            <span>Flexible</span>
+                                            <span class="lock-bonus-badge-v2">0%</span>
+                                        </div>
+                                    </label>
+                                    <label class="lock-option-card-v2">
+                                        <input type="radio" name="lockPeriod" value="30">
+                                        <div class="lock-card-content-v2">
+                                            <i class="fas fa-calendar"></i>
+                                            <span>30 Days</span>
+                                            <span class="lock-bonus-badge-v2 bonus-5">+5%</span>
+                                        </div>
+                                    </label>
+                                    <label class="lock-option-card-v2">
+                                        <input type="radio" name="lockPeriod" value="90">
+                                        <div class="lock-card-content-v2">
+                                            <i class="fas fa-calendar-alt"></i>
+                                            <span>90 Days</span>
+                                            <span class="lock-bonus-badge-v2 bonus-15">+15%</span>
+                                        </div>
+                                    </label>
+                                    <label class="lock-option-card-v2">
+                                        <input type="radio" name="lockPeriod" value="180">
+                                        <div class="lock-card-content-v2">
+                                            <i class="fas fa-calendar-check"></i>
+                                            <span>180 Days</span>
+                                            <span class="lock-bonus-badge-v2 bonus-30">+30%</span>
+                                        </div>
+                                    </label>
+                                    <label class="lock-option-card-v2">
+                                        <input type="radio" name="lockPeriod" value="365">
+                                        <div class="lock-card-content-v2">
+                                            <i class="fas fa-calendar-star"></i>
+                                            <span>365 Days</span>
+                                            <span class="lock-bonus-badge-v2 bonus-50">+50%</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Auto-Compound Toggle -->
+                            <div class="auto-compound-toggle-v2">
+                                <div class="toggle-header-v2">
+                                    <div>
+                                        <i class="fas fa-sync-alt"></i>
+                                        <strong>Auto-Compound</strong>
+                                    </div>
+                                    <label class="switch-v2">
+                                        <input type="checkbox" id="autoCompoundToggle">
+                                        <span class="slider-v2"></span>
+                                    </label>
+                                </div>
+                                <p class="toggle-desc-v2">Automatically reinvest rewards for compound interest (estimated +10-50% APY)</p>
+                            </div>
+
+                            <div class="stake-info-v2">
+                                <div class="info-row-v2">
+                                    <span>Minimum Stake</span>
+                                    <span>1 UNF</span>
+                                </div>
+                                <div class="info-row-v2">
+                                    <span>Minimum Duration</span>
+                                    <span>24 hours</span>
+                                </div>
+                                <div class="info-row-v2">
+                                    <span>Estimated Monthly Reward</span>
+                                    <span id="estimatedReward">0.00 UNF</span>
+                                </div>
+                                <div class="info-row-v2 highlight">
+                                    <span>Effective APY with Bonuses</span>
+                                    <span id="effectiveApyDisplay">2.0%</span>
+                                </div>
+                            </div>
+
+                            <button class="btn-v2 btn-primary-v2 btn-full-v2" id="stakeBtn">
+                                <i class="fas fa-coins"></i>
+                                Stake Tokens
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="stake-stats-card-v2">
+                        <h3>Your Staking Stats</h3>
+                        <div class="stats-list-v2">
+                            <div class="stat-row-v2">
+                                <span class="label">Currently Staked</span>
+                                <span class="value" id="currentlyStaked">0.00 UNF</span>
+                            </div>
+                            <div class="stat-row-v2">
+                                <span class="label">Your Tier</span>
+                                <span class="value" id="userTier">-</span>
+                            </div>
+                            <div class="stat-row-v2">
+                                <span class="label">Stake Duration</span>
+                                <span class="value" id="stakeDuration">0 days</span>
+                            </div>
+                            <div class="stat-row-v2">
+                                <span class="label">Lock Ends</span>
+                                <span class="value" id="lockEnds">-</span>
+                            </div>
+                            <div class="stat-row-v2">
+                                <span class="label">Accumulated Rewards</span>
+                                <span class="value" id="accumulatedRewards">0.00 UNF</span>
+                            </div>
+                            <div class="stat-row-v2">
+                                <span class="label">Total Rewards Earned</span>
+                                <span class="value" id="totalRewardsEarned">0.00 UNF</span>
+                            </div>
+                            <div class="stat-row-v2">
+                                <span class="label">Auto-Compound</span>
+                                <span class="value" id="autoCompoundStatus">Disabled</span>
+                            </div>
+                        </div>
+
+                        <div class="tier-benefits-box-v2">
+                            <h4><i class="fas fa-crown"></i> Tier Benefits</h4>
+                            <ul>
+                                <li>Base APY: <strong>2%</strong></li>
+                                <li>Tier Bonus: <strong id="tierBonusValue">0%</strong></li>
+                                <li>Effective APY: <strong id="tierEffectiveApy">2%</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rewards Section -->
+            <section id="rewards" class="dashboard-section-v2">
+                <h2 class="section-title-v2">Rewards</h2>
+
+                <div class="rewards-container-v2">
+                    <div class="rewards-card-v2">
+                        <div class="rewards-header-v2">
+                            <h3>Claim Rewards</h3>
+                            <div class="rewards-total-v2">
+                                <span class="label">Available to Claim</span>
+                                <div class="amount" id="claimableRewards">0.00 UNF</div>
+                            </div>
+                        </div>
+
+                        <div class="rewards-breakdown-v2">
+                            <div class="breakdown-item-v2">
+                                <span>Staking Rewards</span>
+                                <span id="stakingRewards">0.00 UNF</span>
+                            </div>
+                            <div class="breakdown-item-v2">
+                                <span>Tier Bonus</span>
+                                <span id="tierBonusRewards">+0.00 UNF</span>
+                            </div>
+                            <div class="breakdown-item-v2">
+                                <span>Lock Bonus</span>
+                                <span id="lockBonusRewards">+0.00 UNF</span>
+                            </div>
+                            <div class="breakdown-item-v2 total">
+                                <span>Total</span>
+                                <span id="totalRewards">0.00 UNF</span>
+                            </div>
+                        </div>
+
+                        <button class="btn-v2 btn-primary-v2 btn-full-v2" id="claimBtn">
+                            <i class="fas fa-gift"></i>
+                            Claim All Rewards
+                        </button>
+                    </div>
+
+                    <div class="rewards-info-card-v2">
+                        <h3>Rewards Information</h3>
+                        <div class="info-list-v2">
+                            <div class="info-item-v2">
+                                <i class="fas fa-info-circle"></i>
+                                <div>
+                                    <strong>Reward Calculation</strong>
+                                    <p>Rewards calculated per second based on: Base APY + Tier Bonus + Lock Bonus</p>
+                                </div>
+                            </div>
+                            <div class="info-item-v2">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <strong>Claim Frequency</strong>
+                                    <p>Claim anytime, no minimum required. Auto-compound available for passive reinvestment.</p>
+                                </div>
+                            </div>
+                            <div class="info-item-v2">
+                                <i class="fas fa-calculator"></i>
+                                <div>
+                                    <strong>APY Breakdown</strong>
+                                    <p>Base 2% + Tier (0-100%) + Lock (0-50%) = Up to 5% effective APY</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lock Periods Section -->
+            <section id="locks" class="dashboard-section-v2">
+                <h2 class="section-title-v2">Lock Periods</h2>
+
+                <div class="locks-container-v2">
+                    <div class="locks-info-v2">
+                        <h3><i class="fas fa-lock"></i> Your Active Locks</h3>
+                        <div class="lock-status-grid-v2" id="lockStatusGrid">
+                            <div class="lock-status-card-v2">
+                                <p>No active locks</p>
+                                <span>Stake with lock period to earn bonus rewards</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lock-benefits-v2">
+                        <h3><i class="fas fa-gift"></i> Lock Period Benefits</h3>
+                        <div class="lock-benefits-grid-v2">
+                            <div class="lock-benefit-card-v2">
+                                <div class="lock-icon-v2">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <h4>30 Days</h4>
+                                <div class="lock-bonus-v2">+5% Bonus</div>
+                                <p>Short-term commitment with modest bonus</p>
+                            </div>
+                            <div class="lock-benefit-card-v2">
+                                <div class="lock-icon-v2">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <h4>90 Days</h4>
+                                <div class="lock-bonus-v2">+15% Bonus</div>
+                                <p>Medium-term lock with enhanced rewards</p>
+                            </div>
+                            <div class="lock-benefit-card-v2 featured">
+                                <div class="lock-icon-v2">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <h4>180 Days</h4>
+                                <div class="lock-bonus-v2">+30% Bonus</div>
+                                <p>Long-term commitment with significant bonus</p>
+                            </div>
+                            <div class="lock-benefit-card-v2">
+                                <div class="lock-icon-v2">
+                                    <i class="fas fa-calendar-star"></i>
+                                </div>
+                                <h4>365 Days</h4>
+                                <div class="lock-bonus-v2">+50% Bonus</div>
+                                <p>Maximum lock period with highest bonus</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section id="history" class="dashboard-section-v2">
+                <h2 class="section-title-v2">Transaction History</h2>
+
+                <div class="history-filters-v2">
+                    <div class="filter-group-v2">
+                        <button class="filter-btn-v2 active" data-filter="all">All</button>
+                        <button class="filter-btn-v2" data-filter="stake">Stakes</button>
+                        <button class="filter-btn-v2" data-filter="unstake">Unstakes</button>
+                        <button class="filter-btn-v2" data-filter="claim">Claims</button>
+                        <button class="filter-btn-v2" data-filter="lock">Locks</button>
+                    </div>
+                    <div class="search-group-v2">
+                        <input type="text" placeholder="Search by TX hash..." class="search-input-v2">
+                    </div>
+                </div>
+
+                <div class="history-table-container-v2">
+                    <table class="history-table-v2">
+                        <thead>
+                            <tr>
+                                <th>Transaction</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Rewards</th>
+                                <th>Lock Period</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <tr class="empty-state-v2">
+                                <td colspan="8">
+                                    <i class="fas fa-receipt"></i>
+                                    <p>No transactions yet</p>
+                                    <span>Connect wallet and start staking to see your transaction history</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="dashboard-section-v2">
+                <h2 class="section-title-v2">Settings</h2>
+
+                <div class="settings-container-v2">
+                    <div class="settings-card-v2">
+                        <h3>Network Settings</h3>
+                        <div class="setting-item-v2">
+                            <div class="setting-info-v2">
+                                <span class="setting-label">Current Network</span>
+                                <span class="setting-value" id="currentNetwork">Not Connected</span>
+                            </div>
+                            <button class="btn-v2 btn-secondary-v2" id="switchNetworkBtn">
+                                <i class="fas fa-exchange-alt"></i>
+                                Switch Network
+                            </button>
+                        </div>
+
+                        <div class="setting-item-v2">
+                            <div class="setting-info-v2">
+                                <span class="setting-label">Token Contract</span>
+                                <span class="setting-value contract" id="tokenContractAddress">-</span>
+                            </div>
+                            <button class="btn-icon-v2" title="Copy" onclick="copyToClipboard('tokenContractAddress')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <div class="setting-item-v2">
+                            <div class="setting-info-v2">
+                                <span class="setting-label">Staking Contract</span>
+                                <span class="setting-value contract" id="stakingContractAddress">-</span>
+                            </div>
+                            <button class="btn-icon-v2" title="Copy" onclick="copyToClipboard('stakingContractAddress')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="settings-card-v2">
+                        <h3>Preferences</h3>
+                        <div class="setting-item-v2">
+                            <div class="setting-info-v2">
+                                <span class="setting-label">Auto-Refresh</span>
+                                <span class="setting-desc">Automatically refresh data every 10 seconds</span>
+                            </div>
+                            <label class="toggle-v2">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider-v2"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-item-v2">
+                            <div class="setting-info-v2">
+                                <span class="setting-label">Notifications</span>
+                                <span class="setting-desc">Show toast notifications for transactions</span>
+                            </div>
+                            <label class="toggle-v2">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider-v2"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-card-v2 danger-zone-v2">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Danger Zone</h3>
+                        <div class="setting-item-v2">
+                            <div class="setting-info-v2">
+                                <span class="setting-label">Disconnect Wallet</span>
+                                <span class="setting-desc">Disconnect your wallet from the dashboard</span>
+                            </div>
+                            <button class="btn-v2 btn-danger-v2" id="disconnectBtn">
+                                <i class="fas fa-unlink"></i>
+                                Disconnect
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-v2" id="walletToast">
+        <div class="toast-content-v2">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage">Success!</span>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay-v2" id="loadingOverlay" style="display: none;">
+        <div class="spinner-v2"></div>
+        <p>Processing transaction...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/web3-v2.js"></script>
+    <script src="js/dashboard-v2.js"></script>
+</body>
+</html>

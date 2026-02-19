@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unifast - Simple MetaMask Test</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .status {
+            background: #f5f5f5;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .status-item:last-child { border-bottom: none; }
+        .status-label { color: #666; font-size: 14px; }
+        .status-value { 
+            font-weight: 600; 
+            font-size: 14px;
+        }
+        .status-value.success { color: #10b981; }
+        .status-value.error { color: #ef4444; }
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #666;
+        }
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        .log {
+            background: #1a1a2e;
+            color: #eee;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+        .log-entry {
+            padding: 5px 0;
+            border-bottom: 1px solid #333;
+        }
+        .log-entry:last-child { border-bottom: none; }
+        .log-entry.info { color: #0ea5e9; }
+        .log-entry.success { color: #10b981; }
+        .log-entry.error { color: #ef4444; }
+        .alert {
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .alert-info {
+            background: #e0f2fe;
+            border: 1px solid #0ea5e9;
+            color: #0369a1;
+        }
+        .alert-warning {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            color: #92400e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🦊 MetaMask Test</h1>
+        <p class="subtitle">Simple connection test for Unifast Blockchain</p>
+        
+        <div class="alert alert-info">
+            <strong>ℹ️ How to test:</strong><br>
+            1. Make sure MetaMask is installed<br>
+            2. Click "Connect Wallet" button<br>
+            3. Approve the connection in MetaMask
+        </div>
+        
+        <div class="status">
+            <div class="status-item">
+                <span class="status-label">MetaMask Status</span>
+                <span class="status-value" id="mmStatus">Checking...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Connection</span>
+                <span class="status-value" id="connStatus">Not Connected</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Address</span>
+                <span class="status-value" id="addrStatus">-</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Network</span>
+                <span class="status-value" id="netStatus">-</span>
+            </div>
+        </div>
+        
+        <button class="btn btn-primary" id="connectBtn" onclick="connectWallet()">
+            🔗 Connect Wallet
+        </button>
+        <button class="btn btn-secondary" id="disconnectBtn" onclick="disconnectWallet()" disabled>
+            🔌 Disconnect
+        </button>
+        
+        <div class="log" id="logBox">
+            <div class="log-entry info">System ready...</div>
+        </div>
+    </div>
+
+    <script>
+        let provider = null;
+        let userAddress = null;
+        
+        function log(msg, type = 'info') {
+            const logBox = document.getElementById('logBox');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+            logBox.appendChild(entry);
+            logBox.scrollTop = logBox.scrollHeight;
+            console.log(msg);
+        }
+        
+        function updateStatus(id, value, className = '') {
+            const el = document.getElementById(id);
+            if (el) {
+                el.textContent = value;
+                if (className) el.className = `status-value ${className}`;
+            }
+        }
+        
+        // Check MetaMask on load
+        window.addEventListener('DOMContentLoaded', () => {
+            log('Checking for MetaMask...');
+            
+            if (typeof window.ethereum !== 'undefined') {
+                log('MetaMask detected!', 'success');
+                updateStatus('mmStatus', '✅ Installed', 'success');
+                
+                // Check if already connected
+                ethereum.request({ method: 'eth_accounts' })
+                    .then(accounts => {
+                        if (accounts.length > 0) {
+                            log('Already connected!', 'success');
+                            onConnected(accounts[0]);
+                        }
+                    });
+            } else {
+                log('MetaMask not installed', 'error');
+                updateStatus('mmStatus', '❌ Install MetaMask', 'error');
+                
+                const alertBox = document.querySelector('.alert');
+                alertBox.className = 'alert alert-warning';
+                alertBox.innerHTML = '<strong>⚠️ MetaMask Not Found</strong><br>Please install MetaMask: <a href="https://metamask.io/download" target="_blank">metamask.io/download</a>';
+            }
+        });
+        
+        async function connectWallet() {
+            const btn = document.getElementById('connectBtn');
+            btn.disabled = true;
+            btn.textContent = 'Connecting...';
+            
+            try {
+                log('Requesting connection...');
+                
+                if (!provider) {
+                    provider = new ethers.providers.Web3Provider(window.ethereum);
+                }
+                
+                const accounts = await provider.send("eth_requestAccounts", []);
+                
+                if (accounts.length === 0) {
+                    throw new Error('No accounts');
+                }
+                
+                userAddress = accounts[0];
+                log(`Connected: ${userAddress}`, 'success');
+                onConnected(userAddress);
+                
+            } catch (error) {
+                log(`Error: ${error.message}`, 'error');
+                
+                if (error.code === 4001) {
+                    alert('You rejected the connection. Please click "Connect" when MetaMask asks.');
+                }
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '🔗 Connect Wallet';
+            }
+        }
+        
+        function onConnected(address) {
+            userAddress = address;
+            updateStatus('connStatus', '✅ Connected', 'success');
+            updateStatus('addrStatus', `${address.slice(0, 6)}...${address.slice(-4)}`, 'success');
+            
+            document.getElementById('connectBtn').disabled = true;
+            document.getElementById('disconnectBtn').disabled = false;
+            
+            // Get network
+            provider.getNetwork().then(network => {
+                const netName = network.name === 'homestead' ? 'Ethereum Mainnet' : network.name;
+                updateStatus('netStatus', `✅ ${netName} (${network.chainId})`, 'success');
+                log(`Network: ${netName}`, 'success');
+            });
+        }
+        
+        function disconnectWallet() {
+            provider = null;
+            userAddress = null;
+            
+            updateStatus('connStatus', 'Not Connected');
+            updateStatus('addrStatus', '-');
+            updateStatus('netStatus', '-');
+            
+            document.getElementById('connectBtn').disabled = false;
+            document.getElementById('disconnectBtn').disabled = true;
+            
+            log('Disconnected', 'info');
+        }
+        
+        // Listen for changes
+        if (typeof window.ethereum !== 'undefined') {
+            window.ethereum.on('accountsChanged', (accounts) => {
+                if (accounts.length === 0) {
+                    log('Disconnected', 'warn');
+                    disconnectWallet();
+                } else {
+                    log('Account changed', 'info');
+                    onConnected(accounts[0]);
+                }
+            });
+            
+            window.ethereum.on('chainChanged', () => {
+                log('Network changed, reloading...', 'info');
+                location.reload();
+            });
+        }
+    </script>
+    
+    <!-- Ethers.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+</body>
+</html>

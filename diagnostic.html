@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetaMask Diagnostic - Unifast</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            color: white;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #16213e;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        h1 {
+            color: #e94560;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .status {
+            background: #0f3460;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #1a1a2e;
+        }
+        .status-item:last-child {
+            border-bottom: none;
+        }
+        .status-label {
+            color: #a0a0a0;
+        }
+        .status-value {
+            font-weight: 600;
+        }
+        .status-value.success { color: #4ade80; }
+        .status-value.error { color: #f87171; }
+        .status-value.warning { color: #fbbf24; }
+        
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 0.5rem 0;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #e94560 0%, #0f3460 100%);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(233, 69, 96, 0.4);
+        }
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .log-box {
+            background: #0f3460;
+            border: 2px solid #1a1a2e;
+            border-radius: 12px;
+            padding: 1rem;
+            margin: 1rem 0;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+        }
+        .log-entry {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #1a1a2e;
+        }
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+        .log-entry.info { color: #60a5fa; }
+        .log-entry.success { color: #4ade80; }
+        .log-entry.error { color: #f87171; }
+        .log-entry.warn { color: #fbbf24; }
+        
+        .alert {
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            border-left: 4px solid;
+        }
+        .alert-info {
+            background: rgba(96, 165, 250, 0.1);
+            border-color: #60a5fa;
+            color: #93c5fd;
+        }
+        .alert-error {
+            background: rgba(248, 113, 113, 0.1);
+            border-color: #f87171;
+            color: #fca5a5;
+        }
+        .alert-success {
+            background: rgba(74, 222, 128, 0.1);
+            border-color: #4ade80;
+            color: #86efac;
+        }
+        
+        .troubleshoot {
+            background: #1a1a2e;
+            border-radius: 12px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        .troubleshoot h3 {
+            color: #fbbf24;
+            margin-top: 0;
+        }
+        .troubleshoot ol {
+            color: #a0a0a0;
+            padding-left: 1.5rem;
+        }
+        .troubleshoot li {
+            margin: 0.5rem 0;
+        }
+    </style>
+    <!-- Ethers.js (Local) -->
+    <script src="js/ethers.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🦊 MetaMask Diagnostic Tool</h1>
+        
+        <div id="initialCheck" class="alert alert-info">
+            <strong>ℹ️ Running initial diagnostics...</strong>
+        </div>
+        
+        <div class="status" id="statusBox">
+            <div class="status-item">
+                <span class="status-label">MetaMask Installed</span>
+                <span class="status-value" id="mmInstalled">Checking...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">window.ethereum</span>
+                <span class="status-value" id="ethereumObj">Checking...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Ethers.js Loaded</span>
+                <span class="status-value" id="ethersLoaded">Checking...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Network Status</span>
+                <span class="status-value" id="networkStatus">Checking...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Connection</span>
+                <span class="status-value" id="connectionStatus">Not Connected</span>
+            </div>
+        </div>
+        
+        <button class="btn btn-primary" id="connectBtn" onclick="testConnection()" disabled>
+            🔗 Test MetaMask Connection
+        </button>
+        
+        <div class="log-box" id="logBox">
+            <div class="log-entry info">System initializing...</div>
+        </div>
+        
+        <div id="troubleshoot" class="troubleshoot" style="display: none;">
+            <h3>🔧 Troubleshooting Steps:</h3>
+            <ol id="troubleshootList"></ol>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+    <script>
+        let provider = null;
+        let userAddress = null;
+        
+        function log(message, type = 'info') {
+            const logBox = document.getElementById('logBox');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            const timestamp = new Date().toLocaleTimeString();
+            entry.textContent = `[${timestamp}] ${message}`;
+            logBox.appendChild(entry);
+            logBox.scrollTop = logBox.scrollHeight;
+            console.log(message);
+        }
+        
+        function updateStatus(id, value, className = '') {
+            const el = document.getElementById(id);
+            if (el) {
+                el.textContent = value;
+                if (className) el.className = `status-value ${className}`;
+            }
+        }
+        
+        function showTroubleshooting(steps) {
+            const troubleshootDiv = document.getElementById('troubleshoot');
+            const list = document.getElementById('troubleshootList');
+            
+            if (steps.length > 0) {
+                troubleshootDiv.style.display = 'block';
+                list.innerHTML = '';
+                steps.forEach(step => {
+                    const li = document.createElement('li');
+                    li.textContent = step;
+                    list.appendChild(li);
+                });
+            }
+        }
+        
+        async function runDiagnostics() {
+            log('Starting diagnostics...', 'info');
+            
+            // Check 1: window.ethereum
+            const hasEthereum = typeof window.ethereum !== 'undefined';
+            updateStatus('ethereumObj', hasEthereum ? '✅ Detected' : '❌ Not Found', hasEthereum ? 'success' : 'error');
+            
+            if (!hasEthereum) {
+                log('MetaMask not detected! Please install MetaMask.', 'error');
+                updateStatus('mmInstalled', '❌ Not Installed', 'error');
+                showTroubleshooting([
+                    'Install MetaMask: https://metamask.io/download/',
+                    'Refresh this page after installation',
+                    'Make sure you\'re using a supported browser (Chrome, Firefox, Brave, Edge)'
+                ]);
+                document.getElementById('initialCheck').className = 'alert alert-error';
+                document.getElementById('initialCheck').innerHTML = '<strong>❌ MetaMask not detected!</strong> Please install MetaMask extension.';
+                return;
+            }
+            
+            updateStatus('mmInstalled', '✅ Yes', 'success');
+            log('MetaMask detected!', 'success');
+            
+            // Check 2: Ethers.js
+            const hasEthers = typeof ethers !== 'undefined';
+            updateStatus('ethersLoaded', hasEthers ? '✅ Loaded' : '❌ Failed', hasEthers ? 'success' : 'error');
+            
+            if (!hasEthers) {
+                log('Ethers.js not loaded! Check CDN connection.', 'error');
+                showTroubleshooting([
+                    'Check your internet connection',
+                    'Refresh the page',
+                    'Check browser console for CDN errors'
+                ]);
+            } else {
+                log('Ethers.js loaded successfully!', 'success');
+            }
+            
+            // Check 3: Network
+            try {
+                const tempProvider = new ethers.providers.Web3Provider(window.ethereum);
+                const network = await tempProvider.getNetwork();
+                updateStatus('networkStatus', `✅ ${network.name} (Chain ID: ${network.chainId})`, 'success');
+                log(`Network: ${network.name}`, 'success');
+            } catch (error) {
+                updateStatus('networkStatus', '⚠️ Unable to detect', 'warning');
+                log('Could not detect network: ' + error.message, 'warn');
+            }
+            
+            // Enable connect button
+            document.getElementById('connectBtn').disabled = false;
+            document.getElementById('initialCheck').className = 'alert alert-success';
+            document.getElementById('initialCheck').innerHTML = '<strong>✅ Diagnostics Complete!</strong> Click "Test MetaMask Connection" to connect.';
+            log('Diagnostics complete. Ready to test connection.', 'success');
+        }
+        
+        async function testConnection() {
+            const btn = document.getElementById('connectBtn');
+            btn.disabled = true;
+            btn.textContent = 'Connecting...';
+            
+            try {
+                log('Requesting account access...', 'info');
+                
+                if (!provider) {
+                    provider = new ethers.providers.Web3Provider(window.ethereum);
+                }
+                
+                const accounts = await provider.send("eth_requestAccounts", []);
+                
+                if (accounts.length === 0) {
+                    throw new Error('No accounts returned');
+                }
+                
+                userAddress = accounts[0];
+                const network = await provider.getNetwork();
+                
+                log(`Connected: ${userAddress}`, 'success');
+                log(`Network: ${network.name}`, 'success');
+                
+                updateStatus('connectionStatus', '✅ Connected', 'success');
+                updateStatus('networkStatus', `✅ ${network.name}`, 'success');
+                
+                btn.textContent = '✅ Connected';
+                btn.style.background = 'linear-gradient(135deg, #4ade80 0%, #16a34a 100%)';
+                
+                // Get balance
+                const balance = await provider.getBalance(userAddress);
+                const balanceEth = ethers.utils.formatEther(balance);
+                log(`Balance: ${parseFloat(balanceEth).toFixed(4)} ETH`, 'success');
+                
+            } catch (error) {
+                log(`Connection error: ${error.message}`, 'error');
+                
+                if (error.code === 4001) {
+                    log('You rejected the connection request', 'warn');
+                    alert('You rejected the MetaMask connection. Please click "Connect" when MetaMask asks.');
+                } else {
+                    log('Error details: ' + JSON.stringify(error), 'error');
+                }
+                
+                btn.disabled = false;
+                btn.textContent = '🔗 Test MetaMask Connection';
+            }
+        }
+        
+        // Listen for account changes
+        if (typeof window.ethereum !== 'undefined') {
+            window.ethereum.on('accountsChanged', (accounts) => {
+                if (accounts.length === 0) {
+                    log('Disconnected from MetaMask', 'warn');
+                    updateStatus('connectionStatus', '❌ Disconnected', 'error');
+                } else {
+                    log('Account changed', 'info');
+                    if (userAddress) {
+                        userAddress = accounts[0];
+                        log(`New account: ${accounts[0]}`, 'success');
+                    }
+                }
+            });
+            
+            window.ethereum.on('chainChanged', () => {
+                log('Network changed, reloading...', 'info');
+                location.reload();
+            });
+        }
+        
+        // Run diagnostics on load
+        window.addEventListener('DOMContentLoaded', runDiagnostics);
+    </script>
+</body>
+</html>

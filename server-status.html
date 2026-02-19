@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Status - Unifast</title>
+    <meta http-equiv="refresh" content="5">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        .icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        h1 {
+            color: #1f2937;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .status {
+            display: inline-block;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        .info-box {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            color: #6b7280;
+            font-weight: 500;
+        }
+        .info-value {
+            color: #1f2937;
+            font-weight: 600;
+        }
+        .links {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .link-item {
+            background: linear-gradient(135deg, #6366f1 0%, #0ea5e9 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .link-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+        .refresh-info {
+            margin-top: 20px;
+            color: #9ca3af;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">✅</div>
+        <h1>Server is Running!</h1>
+        <div class="status">🟢 Online</div>
+        
+        <div class="info-box">
+            <div class="info-item">
+                <span class="info-label">Server URL</span>
+                <span class="info-value">http://localhost:8080</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Server Type</span>
+                <span class="info-value">Python HTTP</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Status</span>
+                <span class="info-value">Running</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Auto Refresh</span>
+                <span class="info-value">Every 5 seconds</span>
+            </div>
+        </div>
+        
+        <div class="links">
+            <a href="add-token.html" class="link-item">
+                🪙 Add Token
+            </a>
+            <a href="simple-test.html" class="link-item">
+                🧪 Simple Test
+            </a>
+            <a href="test-metamask.html" class="link-item">
+                🔬 Full Test
+            </a>
+            <a href="index.html" class="link-item">
+                🏠 Main Site
+            </a>
+        </div>
+        
+        <div class="refresh-info">
+            🔄 This page auto-refreshes every 5 seconds
+        </div>
+    </div>
+    
+    <script>
+        // Check if server is still running
+        setInterval(() => {
+            fetch('/')
+                .then(response => {
+                    if (!response.ok) {
+                        document.querySelector('.status').textContent = '🔴 Offline';
+                        document.querySelector('.status').style.background = '#fee2e2';
+                        document.querySelector('.status').style.color = '#991b1b';
+                        document.querySelector('.icon').textContent = '❌';
+                        document.querySelector('.icon').style.background = 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)';
+                        document.querySelector('.icon').style.animation = 'none';
+                    }
+                })
+                .catch(() => {
+                    document.querySelector('.status').textContent = '🔴 Server Stopped';
+                    document.querySelector('.status').style.background = '#fee2e2';
+                    document.querySelector('.status').style.color = '#991b1b';
+                });
+        }, 5000);
+    </script>
+</body>
+</html>
